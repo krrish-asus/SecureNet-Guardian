@@ -1,0 +1,275 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h1 style="margin-bottom:20px;">Cybersecurity Dashboard</h1>
+
+<!-- CARDS -->
+
+<div class="cards">
+
+<div class="card">
+<h3>VPN Sessions</h3>
+<p>{{ vpn_sessions|length }}</p>
+</div>
+
+<div class="card">
+<h3>Devices</h3>
+<p>{{ devices|length }}</p>
+</div>
+
+<div class="card">
+<h3>Threat Alerts</h3>
+<p>{{ alerts|length }}</p>
+</div>
+
+</div>
+
+<!-- ADD DEVICE -->
+
+<div class="table-container">
+
+<h2>Add Device</h2>
+
+<form action="/add-device" method="POST">
+
+<input type="text" name="device_name" placeholder="Device Name" required>
+
+<input type="text" name="ip_address" placeholder="IP Address" required>
+
+<select name="status">
+
+<option>Compliant</option>
+
+<option>Blocked</option>
+
+</select>
+
+<select name="threat_level">
+
+<option>Low</option>
+
+<option>Medium</option>
+
+<option>High</option>
+
+</select>
+
+<button type="submit">Add Device</button>
+
+</form>
+
+</div>
+
+<!-- DEVICES -->
+
+<div class="table-container">
+
+<h2 id="device-section">Connected Devices</h2>
+
+<table>
+
+<tr>
+<th>Device</th>
+<th>IP Address</th>
+<th>Status</th>
+<th>Threat</th>
+</tr>
+
+{% for device in devices %}
+
+<tr>
+
+<td>{{ device.device_name }}</td>
+
+<td>{{ device.ip_address }}</td>
+
+<td class="{% if device.status == 'Blocked' %}danger{% else %}safe{% endif %}">
+{{ device.status }}
+</td>
+
+<td>{{ device.threat_level }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<!-- VPN SESSIONS -->
+
+<div class="table-container">
+
+<h2 id="vpn-section">VPN Sessions</h2>
+
+<table>
+
+<tr>
+<th>User</th>
+<th>IP</th>
+<th>Country</th>
+<th>Status</th>
+</tr>
+
+{% for vpn in vpn_sessions %}
+
+<tr>
+
+<td>{{ vpn.username }}</td>
+
+<td>{{ vpn.ip_address }}</td>
+
+<td>{{ vpn.country }}</td>
+
+<td>{{ vpn.status }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<!-- THREAT ALERTS -->
+
+<div class="table-container">
+
+<h2 id="alert-section">Threat Alerts</h2>
+
+{% for alert in alerts %}
+
+<div style="
+background:#7f1d1d;
+padding:15px;
+margin-top:15px;
+border-radius:10px;
+box-shadow:0 0 10px red;
+">
+
+<h3>{{ alert.message }}</h3>
+
+<p style="margin-top:5px;">Severity: {{ alert.severity }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<!-- THREAT ANALYTICS -->
+
+<div class="table-container">
+
+<h2>Threat Analytics</h2>
+
+<canvas id="threatChart"></canvas>
+
+</div>
+
+<!-- LIVE PACKET LOGS -->
+
+<div class="table-container">
+
+<h2 id="packet-section">Live Packet Logs</h2>
+
+<pre id="logs">
+
+[INFO] VPN Tunnel Established
+[WARNING] Unknown Device Attempted Access
+[INFO] Device Compliance Passed
+[CRITICAL] Multiple Failed Logins
+[INFO] NAC Policy Applied
+[INFO] Endpoint Verification Successful
+[WARNING] Suspicious Traffic Detected
+
+</pre>
+
+</div>
+
+<!-- LIVE CLOCK -->
+
+<div class="table-container">
+
+<h2>Live Security Operations Time</h2>
+
+<h1 id="clock" style="
+margin-top:20px;
+color:cyan;
+font-size:40px;
+"></h1>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+/* CHART */
+
+const ctx = document.getElementById('threatChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Low', 'Medium', 'High'],
+        datasets: [{
+            label: 'Threat Levels',
+            data: [12, 5, 3],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive:true
+    }
+});
+
+/* LIVE CLOCK */
+
+function updateClock(){
+
+    const now = new Date();
+
+    document.getElementById('clock').innerHTML =
+        now.toLocaleTimeString();
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+/* LIVE PACKET LOGS */
+
+const logs = [
+
+"[INFO] VPN Tunnel Established",
+"[WARNING] Unauthorized Access Attempt",
+"[INFO] Device Compliance Passed",
+"[CRITICAL] Multiple Failed Login Attempts",
+"[INFO] NAC Policy Applied",
+"[WARNING] Suspicious IP Detected",
+"[INFO] Endpoint Secured",
+"[CRITICAL] Malware Signature Detected"
+
+];
+
+function addLog(){
+
+    let randomLog =
+        logs[Math.floor(Math.random() * logs.length)];
+
+    document.getElementById('logs').innerHTML +=
+        "\\n" + randomLog;
+}
+
+setInterval(addLog,3000);
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{% block title %}SecureNet Guardian{% endblock %}</title>
+
+<style>
+
+html{
+    scroll-behavior:smooth;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:
+    radial-gradient(circle at top,#0f172a,#020617);
+    color:white;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:250px;
+    height:100vh;
+    background:#111827;
+    position:fixed;
+    padding:20px;
+    overflow:auto;
+    border-right:1px solid #1e293b;
+}
+
+.sidebar h2{
+    color:cyan;
+    margin-bottom:30px;
+    font-size:30px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin-bottom:15px;
+}
+
+.nav-link{
+
+    display:block;
+    text-decoration:none;
+    color:white;
+    padding:18px;
+    background:#1e293b;
+    border-radius:15px;
+    transition:0.3s;
+    font-size:20px;
+}
+
+.nav-link:hover{
+
+    background:cyan;
+    color:black;
+    transform:translateX(5px);
+    box-shadow:0 0 15px cyan;
+}
+
+/* MAIN */
+
+.main{
+    margin-left:270px;
+    padding:20px;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-top:20px;
+}
+
+.card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    animation:glow 2s infinite alternate;
+}
+
+.card h3{
+    color:cyan;
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:28px;
+}
+
+@keyframes glow{
+
+    from{
+        box-shadow:0 0 10px cyan;
+    }
+
+    to{
+        box-shadow:0 0 25px cyan;
+    }
+}
+
+/* TABLES */
+
+.table-container{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    margin-top:30px;
+}
+
+.table-container h2{
+    margin-bottom:20px;
+    color:cyan;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th, table td{
+    padding:15px;
+    border-bottom:1px solid #334155;
+}
+
+.safe{
+    color:lime;
+    font-weight:bold;
+}
+
+.danger{
+    color:red;
+    font-weight:bold;
+}
+
+/* FORMS */
+
+input, select{
+    padding:10px;
+    margin-top:10px;
+    margin-right:10px;
+    border:none;
+    border-radius:5px;
+}
+
+button{
+    padding:10px 20px;
+    background:cyan;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* LOGS */
+
+pre{
+    color:lime;
+    margin-top:15px;
+    line-height:1.8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>SecureNet</h2>
+
+<ul>
+
+<li>
+<a href="/" class="nav-link">Dashboard</a>
+</li>
+
+<li>
+<a href="#vpn-section" class="nav-link">VPN Sessions</a>
+</li>
+
+<li>
+<a href="#device-section" class="nav-link">Devices</a>
+</li>
+
+<li>
+<a href="#alert-section" class="nav-link">Threat Alerts</a>
+</li>
+
+<li>
+<a href="#packet-section" class="nav-link">Packet Logs</a>
+</li>
+
+</ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+{% block content %}
+{% endblock %}
+
+</div>
+
+</body>
+</html>
